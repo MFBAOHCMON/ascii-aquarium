@@ -96,6 +96,7 @@ function App() {
   if (key.name === "q" || key.name == "escape") renderer.destroy()
   if (key.name === "f" || key.name == "space") {
    setFoods(old => [
+    ...old,
     { x: 6 + Math.random() * (width - 12), y: 1 },
     { x: 6 + Math.random() * (width - 12), y: 1 },
     { x: 6 + Math.random() * (width - 12), y: 1 }
@@ -116,4 +117,34 @@ function App() {
    setEaten(0)
   }
  })
+
+ const grid = Array.from({ length: height }, () => Array(width).fill(" "))
+
+ bubbles.forEach(bubble => {
+  const x = Math.floor(bubble.x)
+  const y = Math.floor(bubble.y)
+  if (grid[y] && grid[y][x] === " ") grid[y][x] = "o"
+ })
+
+ foods.forEach(food => {
+  const x = Math.floor(food.x)
+  const y = Math.floor(food.y)
+  if (grid[y]) grid[y][x] = "*"
+ })
+
+ fishes.forEach(fish => {
+  const sprite = fish.size === 2
+   ? (fish.dir === 1 ? "><(((o>" : "<o)))><")
+   : (fish.dir === 1 ? "><>" : "<><")
+  const x = Math.floor(fish.x)
+  const y = Math.floor(fish.y)
+  for (let i = 0; i < sprite.length; i++) {
+   if (grid[y] && x + i >= 0 && x + i < width) grid[y][x + i] = sprite[i]
+  }
+ })
+
+ for (let x = 0; x < width; x++) {
+  grid[0]![x] = x % 4 === 0 ? "~" : "-"
+  grid[height - 1]![x] = x % 5 === 0 ? "Y" : "_"
+ }
 }
