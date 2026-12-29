@@ -18,3 +18,20 @@ function randomFish(id) {
   size: Math.random() > 0.75 ? 2 : 1
  }
 }
+
+function app() {
+ const renderer = useRenderer()
+ const [fishes, setFishes] = useState(() => [0, 1, 2, 3, 4, 5, 6, 7].map(randomFish))
+ const [foods, setFoods] = useState([])
+ const [bubbles, setBubbles] = useState(() => {
+  return Array.from({ length: 24 }, () => ({
+   x: Math.random() * width,
+   y: Math.random() * height,
+   speed: 0.08 + Math.random() * 0.2
+  }))
+ })
+ const [tick, setTick] = useState(0)
+ const [paused, setPaused] = useState(false)
+ const [eaten, setEaten] = useState(0)
+ const [nextId, setNextId] = useState(8)
+}
