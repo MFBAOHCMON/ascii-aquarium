@@ -6,7 +6,7 @@ const width = 72
 const height = 20
 const fishColors = ["#ffb347", "#ff7b6b", "#ffd93d", "#6bcbff", "#ff9ff3", "#7df9ff"]
 
-function randomFish(id) {
+function randomFish(id: number) {
  return {
   id: id,
   x: 4 + Math.random() * (width - 12),
@@ -22,7 +22,7 @@ function randomFish(id) {
 function app() {
  const renderer = useRenderer()
  const [fishes, setFishes] = useState(() => [0, 1, 2, 3, 4, 5, 6, 7].map(randomFish))
- const [foods, setFoods] = useState([])
+ const [foods, setFoods] = useState<any[]>([])
  const [bubbles, setBubbles] = useState(() => {
   return Array.from({ length: 24 }, () => ({
    x: Math.random() * width,
@@ -34,4 +34,15 @@ function app() {
  const [paused, setPaused] = useState(false)
  const [eaten, setEaten] = useState(0)
  const [nextId, setNextId] = useState(8)
+
+ useEffect(() => {
+  if (paused) return
+  setTick(t => t + 1)
+
+  setFoods(oldFoods => {
+   return oldFoods
+    .map(food => ({...food, y: food.y + 0.22, x: food.x + Math.sin(food.y) * 0.08}))
+   .filter(food => food.y < height - 1)
+   })
+ })
 }
