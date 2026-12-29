@@ -149,12 +149,16 @@ function App() {
  }
 
  return (
-  <box flexDirection="column" padding={1}>   <text fg="#7df9ff">ASCII AQUARIUM {paused ? "(paused)" : ""}</text>
-   <text fg="#888888">fish: {fishes.length}   food eaten: {eaten}   food falling: {foods.length}</text>
+  <box flexDirection="column" padding={1}>
+   <text fg="#7df9ff">{`ASCII AQUARIUM ${paused ? "(paused)" : ""}`}</text>
+   <text fg="#888888">{`fish: ${fishes.length}   food eaten: ${eaten}   food falling: ${foods.length}`}</text>
    {grid.map((row, i) => (
     <text key={i} fg={i === 0 ? "#6bcbff" : i === height - 1 ? "#12805c" : "#cfeeff"}>{row.join("")}</text>
    ))}
-   <text fg="#888888">f/space drop food, a add fish, x remove fish, c clear food, p pause, r reset, q quit</text>
+   <text fg="#888888">{"f/space drop food, a add fish, x remove fish, c clear food, p pause, r reset, q quit"}</text>
   </box>
- )
+ ) // got ai to fix return block
 }
+
+const renderer = await createCliRenderer()
+createRoot(renderer).render(<App />)
