@@ -2,6 +2,7 @@
 A tiny aquarium inside your terminal.
 
 Built with Bun, React, and OpenTUI
+<img width="280" height="67" alt="image" src="https://github.com/user-attachments/assets/d4b9fab3-ca9f-43ab-a931-a89c01a72919" />
 
 ## How to run
 
