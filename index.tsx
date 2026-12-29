@@ -21,7 +21,7 @@ function randomFish(id: number) {
 
 function app() {
  const renderer = useRenderer()
- const [fishes, setFishes] = useState(() => [0, 1, 2, 3, 4, 5, 6, 7].map(randomFish))
+ const [fishes, setFishes] = useState<any[]>(() => [0, 1, 2, 3, 4, 5, 6, 7].map(randomFish))
  const [foods, setFoods] = useState<any[]>([])
  const [bubbles, setBubbles] = useState(() => {
   return Array.from({ length: 24 }, () => ({
@@ -41,8 +41,44 @@ function app() {
 
   setFoods(oldFoods => {
    return oldFoods
-    .map(food => ({...food, y: food.y + 0.22, x: food.x + Math.sin(food.y) * 0.08}))
-   .filter(food => food.y < height - 1)
+    .map(food => ({ ...food, y: food.y + 0.22, x: food.x + Math.sin(food.y) * 0.08 }))
+    .filter(food => food.y < height - 1)
+  })
+
+  setBubbles(oldBubbles => {
+   return oldBubbles.map(bubble => {
+    let y = bubble.y - bubble.speed
+    if (y < 1) y = height - 2
+    return { ...bubble, y: y }
    })
+  })
+
+  setFishes(oldFishes => {
+   return oldFishes.map(fish => {
+    let target: any = null
+    let best = 999
+    foods.forEach(food => {
+     const dist = Math.abs(food.x - fish.x) + Math.abs(food.y - fish.y)
+     if (dist < best) {
+      best = dist
+      target = food
+     }
+    })
+
+    let x = fish.x
+    let y = fish.y + Math.sin(tick * 0.35 + fish.phase) * 0.08
+    let dir = fish.dr
+
+    if (target && best < 26) {
+     let dir = target.x >= fish.x ? 1 : -1
+     x += dir * fish.speed & 1.7
+     y += Math.sign(target.y - fish.y) * 0.18
+     if (best < 2.2) {
+      setFoods(old => old.filter(food => food !== target))
+      setEaten(count => count + 1)
+     }
+    }
+   })
+  })
  })
 }
